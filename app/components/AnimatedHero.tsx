@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 interface AnimatedHeroProps {
   name: string;
+  location: string;
+  roles: string[];
   tagline: string;
-  highlightWord: string;
   description: string;
   ctaButtons: React.ReactNode;
   marqueeItems: string[];
@@ -13,116 +14,99 @@ interface AnimatedHeroProps {
 
 export function AnimatedHero({
   name,
+  location,
+  roles,
   tagline,
-  highlightWord,
   description,
   ctaButtons,
   marqueeItems,
 }: AnimatedHeroProps) {
-  const [eyebrowVisible, setEyebrowVisible] = useState(false);
-  const [nameChars, setNameChars] = useState(0);
-  const [taglineVisible, setTaglineVisible] = useState(false);
-  const [descVisible, setDescVisible] = useState(false);
-  const [ctaVisible, setCtaVisible] = useState(false);
-  const [glitching, setGlitching] = useState(false);
-  const frameRef = useRef<number>(0);
-  const startTimeRef = useRef<number | null>(null);
-  const glitchTimerRef = useRef<number | null>(null);
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [mounted, setMounted] = useState(false);
+  const [typedCount, setTypedCount] = useState(0);
 
   useEffect(() => {
-    const EYEBROW_DELAY = 0;
-    const NAME_START = 300;
-    const CHAR_DURATION = 55;
-    const TAGLINE_START = NAME_START + name.length * CHAR_DURATION + 150;
-    const DESC_START = TAGLINE_START + 300;
-    const CTA_START = DESC_START + 300;
+    const raf = requestAnimationFrame(() => setMounted(true));
 
-    frameRef.current = requestAnimationFrame(function animate(now) {
-      if (startTimeRef.current === null) startTimeRef.current = now;
-      const elapsed = now - startTimeRef.current;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-      if (elapsed >= EYEBROW_DELAY) setEyebrowVisible(true);
-      if (elapsed >= NAME_START) {
-        const chars = Math.min(
-          name.length,
-          Math.floor((elapsed - NAME_START) / CHAR_DURATION) + 1
-        );
-        setNameChars(chars);
-      }
-      if (elapsed >= TAGLINE_START) setTaglineVisible(true);
-      if (elapsed >= DESC_START) setDescVisible(true);
-      if (elapsed >= CTA_START) setCtaVisible(true);
+    let typeTimer: number | undefined;
+    if (reducedMotion) {
+      typeTimer = window.setTimeout(() => setTypedCount(name.length), 0);
+    } else {
+      let current = 0;
+      const step = () => {
+        current += 1;
+        setTypedCount(current);
+        if (current < name.length) {
+          typeTimer = window.setTimeout(step, 75);
+        }
+      };
+      typeTimer = window.setTimeout(step, 260);
+    }
 
-      if (elapsed < CTA_START + 600) {
-        frameRef.current = requestAnimationFrame(animate);
-      }
-    });
-
-    // random ambient glitch pulses
-    const scheduleGlitch = () => {
-      glitchTimerRef.current = window.setTimeout(() => {
-        setGlitching(true);
-        window.setTimeout(() => setGlitching(false), 220);
-        scheduleGlitch();
-      }, 2500 + Math.random() * 4500);
-    };
-    scheduleGlitch();
+    const roleTimer = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+    }, 2800);
 
     return () => {
-      if (frameRef.current) cancelAnimationFrame(frameRef.current);
-      if (glitchTimerRef.current) clearTimeout(glitchTimerRef.current);
+      cancelAnimationFrame(raf);
+      if (typeTimer !== undefined) clearTimeout(typeTimer);
+      clearInterval(roleTimer);
     };
-  }, [name.length]);
+  }, [name, roles.length]);
 
-  const nameDisplay = name.slice(0, nameChars);
-  const cursorVisible = nameChars < name.length;
-  const taglineParts = tagline.split(highlightWord);
   const marquee = [...marqueeItems, ...marqueeItems];
+  const typedName = name.slice(0, typedCount);
 
   return (
     <>
-      <section className="hero" id="about">
-        <div className="ascii-wall" aria-hidden="true">
-          {`██████╗  █████╗ ██████╗ ██╗  ██╗    ██████╗ ██╗   ██╗███████╗███████╗██████╗
-██╔══██╗██╔══██╗██╔══██╗██║ ██╔╝    ██╔══██╗██║   ██║██╔════╝██╔════╝██╔══██╗
-██████╔╝███████║██████╔╝█████╔╝     ██████╔╝██║   ██║███████╗█████╗  ██████╔╝
-██╔══██╗██╔══██║██╔══██╗██╔═██╗     ██╔══██╗██║   ██║╚════██║██╔══╝  ██╔══██╗
-██████╔╝██║  ██║██║  ██║██║  ██╗    ██████╔╝╚██████╔╝███████║███████╗██║  ██║
-╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝  ╚═╝    ╚═════╝  ╚═════╝ ╚══════╝╚══════╝╚═╝  ╚═╝`}
+      <section className={`hero ${mounted ? "hero-mounted" : ""}`} id="about">
+        <div className="hero-badge hero-stagger-1">
+          <span className="status-pulse" aria-hidden="true" />
+          <span>Available for opportunities</span>
+          <span className="badge-dot" aria-hidden="true">&middot;</span>
+          <span className="badge-location">{location}</span>
         </div>
 
-        <p className={`hero-eyebrow ${eyebrowVisible ? "visible" : ""}`}>
-          whoami
-        </p>
-
-        <h1
-          className={`hero-name ${glitching ? "glitching" : ""}`}
-          aria-label={name}
-          data-text={name}
-        >
-          <span aria-hidden="true">
-            {nameDisplay}
-            {cursorVisible && <span className="type-cursor" />}
+        <h1 className="hero-name hero-stagger-2" aria-label={name}>
+          <span className="gradient-text" aria-hidden="true">
+            {typedName}
           </span>
+          <span className="typewriter-cursor" aria-hidden="true" />
           <noscript>{name}</noscript>
         </h1>
 
-        <p className={`hero-tagline ${taglineVisible ? "visible" : ""}`}>
-          {taglineParts[0]}
-          {taglineParts.length > 1 && (
-            <>
-              <span className="highlight">{highlightWord}</span>
-              {taglineParts[1]}
-            </>
-          )}
-        </p>
+        <div className="hero-role-row hero-stagger-3" aria-live="polite">
+          <span className="hero-role-prefix">Crafting web experiences as a</span>
+          <span key={roles[roleIndex]} className="hero-role-pill">
+            {roles[roleIndex]}
+          </span>
+        </div>
 
-        <p className={`hero-description ${descVisible ? "visible" : ""}`}>
-          {description}
-        </p>
+        <p className="hero-tagline hero-stagger-3">{tagline}</p>
 
-        <div className={`hero-cta ${ctaVisible ? "visible" : ""}`}>
-          {ctaButtons}
+        <p className="hero-description hero-stagger-4">{description}</p>
+
+        <div className="hero-actions hero-stagger-5">{ctaButtons}</div>
+
+        <div className="hero-stats hero-stagger-5">
+          <div className="stat-item">
+            <span className="stat-value">5+</span>
+            <span className="stat-label">Years Experience</span>
+          </div>
+          <div className="stat-divider" aria-hidden="true" />
+          <div className="stat-item">
+            <span className="stat-value">React &amp; Next.js</span>
+            <span className="stat-label">Core Architecture</span>
+          </div>
+          <div className="stat-divider" aria-hidden="true" />
+          <div className="stat-item">
+            <span className="stat-value">AI-Native</span>
+            <span className="stat-label">Modern Workflow</span>
+          </div>
         </div>
       </section>
 
@@ -130,8 +114,8 @@ export function AnimatedHero({
         <div className="marquee-track">
           {marquee.map((item, i) => (
             <span key={i} className="marquee-item">
+              <span className="marquee-dot" />
               {item}
-              <span className="marquee-sep">✦</span>
             </span>
           ))}
         </div>

@@ -8,10 +8,10 @@ interface ProjectScreenshotProps {
 }
 
 const gradients = [
-  "linear-gradient(135deg, #0f1b38, #112240)",
-  "linear-gradient(135deg, #1a1a2e, #16213e)",
-  "linear-gradient(135deg, #0f1b2d, #1a1a3e)",
-  "linear-gradient(135deg, #112240, #0a192f)",
+  "linear-gradient(135deg, #f8fafc, #f1f5f9)",
+  "linear-gradient(135deg, #f9fafb, #f3f4f6)",
+  "linear-gradient(135deg, #f8fafc, #ecfdf5)",
+  "linear-gradient(135deg, #f9fafb, #e2e8f0)",
 ];
 
 export function ProjectScreenshot({ url, name }: ProjectScreenshotProps) {
@@ -20,7 +20,7 @@ export function ProjectScreenshot({ url, name }: ProjectScreenshotProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const gradientIndex = name.length % gradients.length;
 
-  const screenshotUrl = `https://s0.wp.com/mshots/v1/${encodeURIComponent(url)}?w=600&h=340`;
+  const screenshotUrl = `https://s0.wp.com/mshots/v1/${encodeURIComponent(url)}?w=800&h=500`;
 
   const setImgRef = useCallback((node: HTMLImageElement | null) => {
     if (node) {

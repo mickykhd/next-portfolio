@@ -1,37 +1,32 @@
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">Ashrumochan Badajena Portfolio</title>
-  <desc id="desc">Ashrumochan Badajena — Full Stack Developer, Linux lover, AI-native shipper</desc>
+  <desc id="desc">Ashrumochan Badajena — Full Stack Developer building scalable React systems with AI-augmented workflows</desc>
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#000000" />
-      <stop offset="50%" stop-color="#060606" />
-      <stop offset="100%" stop-color="#0c0c0c" />
+      <stop offset="0%" stop-color="#061310" />
+      <stop offset="50%" stop-color="#081c16" />
+      <stop offset="100%" stop-color="#05110e" />
     </linearGradient>
-    <radialGradient id="glow" cx="15%" cy="30%" r="50%">
-      <stop offset="0%" stop-color="#ffb000" stop-opacity="0.25" />
-      <stop offset="100%" stop-color="#ffb000" stop-opacity="0" />
+    <radialGradient id="glow" cx="15%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="glow2" cx="75%" cy="60%" r="50%">
-      <stop offset="0%" stop-color="#59e6d6" stop-opacity="0.12" />
-      <stop offset="100%" stop-color="#59e6d6" stop-opacity="0" />
+    <radialGradient id="glow2" cx="80%" cy="70%" r="50%">
+      <stop offset="0%" stop-color="#0d9488" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0" />
     </radialGradient>
-    <pattern id="scanlines" width="4" height="3" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.25" />
-    </pattern>
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fffc" />
+      <stop offset="55%" stop-color="#d1fae5" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)" />
   <rect width="1200" height="630" fill="url(#glow)" />
   <rect width="1200" height="630" fill="url(#glow2)" />
-  <g fill="none" stroke="#ffb000" stroke-opacity="0.12">
-    <circle cx="200" cy="500" r="160" />
-    <circle cx="950" cy="180" r="120" />
-    <circle cx="600" cy="320" r="220" />
-  </g>
-  <text x="80" y="210" fill="#ffb000" font-family="'JetBrains Mono', monospace" font-size="22" letter-spacing="0.3em">REACT · TYPESCRIPT · LINUX · AI-NATIVE</text>
-  <text x="80" y="295" fill="#f2ede3" font-family="'JetBrains Mono', monospace" font-size="68" font-weight="700">Ashrumochan Badajena</text>
-  <text x="80" y="360" fill="#737373" font-family="'JetBrains Mono', monospace" font-size="32">Full Stack dev · Linux ♥ · AI-native shipper</text>
-  <text x="80" y="430" fill="#f2ede3" font-family="'JetBrains Mono', monospace" font-size="22">$ whoami — visitor@portfolio</text>
-  <rect x="80" y="470" width="420" height="70" fill="#ffb000" fill-opacity="0.08" stroke="#ffb000" stroke-opacity="0.35" />
-  <text x="110" y="515" fill="#ffb000" font-family="'JetBrains Mono', monospace" font-size="22">ashrumochan7@gmail.com</text>
-  <rect width="1200" height="630" fill="url(#scanlines)" />
+  <text x="80" y="210" fill="#34d399" font-family="'Inter', system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="0.2em">FULL STACK DEVELOPER · REACT · NEXT.JS · AI-NATIVE</text>
+  <text x="80" y="300" fill="url(#nameGrad)" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="72" font-weight="800">Ashrumochan Badajena</text>
+  <text x="80" y="370" fill="#9bb8ac" font-family="'Inter', system-ui, sans-serif" font-size="30">Building scalable React systems with AI-augmented workflows</text>
+  <rect x="80" y="450" width="380" height="64" rx="14" fill="#10b981" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.38" />
+  <text x="112" y="491" fill="#d1fae5" font-family="'Inter', system-ui, sans-serif" font-size="22" font-weight="500">ashrumochan7@gmail.com</text>
 </svg>

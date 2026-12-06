@@ -107,14 +107,14 @@ export const profile = {
     {
       company: "Soffront Software Pvt Ltd., Kolkata, India",
       role: "Frontend Developer",
-      duration: "May 2024 - Present",
+      duration: "May 2024 - Sep 28, 2026",
       highlights: [
         "Designed and enhanced UI using React JS and Material UI.",
         "Integrated Moneris payment provider.",
         "Improved UX and performance across core modules.",
         "Managed complex state with Redux.",
-        "Ship faster with AI-native workflow: Claude Code + Codex for scaffolding, refactors, and rigorous self-review.",
-        "Use OpenCode agents and MCP-grounded context for repeatable multi-file changes and regression checks.",
+        "Shipped faster with AI-native workflow: Claude Code + Codex for scaffolding, refactors, and rigorous self-review.",
+        "Used OpenCode agents and MCP-grounded context for repeatable multi-file changes and regression checks.",
       ],
       url: "https://soffront.com/",
     },

@@ -5,85 +5,31 @@ import { useEffect, useState } from "react";
 interface NavLink {
   label: string;
   href: string;
-  index: string;
 }
 
 interface NavbarProps {
+  name: string;
   links: NavLink[];
 }
 
-export function Navbar({ links }: NavbarProps) {
-  const [visible, setVisible] = useState(true);
+export function Navbar({ name, links }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [activeId, setActiveId] = useState("about");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    if ("scrollRestoration" in history) {
-      history.scrollRestoration = "manual";
-    }
-    const hash = window.location.hash;
-    if (hash) {
-      const id = hash.replace("#", "");
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ block: "start" });
-        return;
-      }
-    }
-    window.scrollTo(0, 0);
-  }, []);
-
-  useEffect(() => {
-    let lastScrollY = window.scrollY;
-    let ticking = false;
-
     const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
-
-          if (currentScrollY < 10) {
-            setVisible(true);
-            setScrolled(false);
-          } else if (currentScrollY > lastScrollY && currentScrollY > 80) {
-            setVisible(false);
-          } else if (currentScrollY < lastScrollY) {
-            setVisible(true);
-            setScrolled(true);
-          }
-
-          lastScrollY = currentScrollY;
-          ticking = false;
-        });
-        ticking = true;
-      }
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0);
     };
 
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [menuOpen]);
-
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement).closest("a[href^=\"#\"]");
-      if (!target) return;
-      const href = target.getAttribute("href");
-      if (!href || href === "#") return;
-      e.preventDefault();
-      const id = href.replace("#", "");
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-        history.pushState(null, "", href);
-      }
-    };
-    document.addEventListener("click", handler);
-    return () => document.removeEventListener("click", handler);
   }, []);
 
   useEffect(() => {
@@ -92,69 +38,86 @@ export function Navbar({ links }: NavbarProps) {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            history.replaceState(null, "", `#${entry.target.id}`);
+            setActiveId(entry.target.id);
           }
         }
       },
-      { rootMargin: "-40% 0px -55% 0px" }
+      { rootMargin: "-35% 0px -55% 0px" }
     );
-    sections.forEach((s) => observer.observe(s));
+
+    sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
+  const initials = name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2);
 
   return (
     <>
-      <nav
-        className={`nav ${visible ? "nav-visible" : "nav-hidden"} ${scrolled ? "nav-scrolled" : ""}`}
-        aria-label="Main navigation"
-      >
-        <div className="nav-inner">
-          <a href="#" className="nav-logo">AB</a>
-          <ol className="nav-links nav-desktop">
-            {links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} data-index={link.index}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ol>
-          <a href="#contact" className="nav-resume nav-desktop">
-            Get In Touch
+      <div className="scroll-progress-track" aria-hidden="true">
+        <div
+          className="scroll-progress-bar"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
+
+      <header className={`nav-wrapper ${scrolled ? "nav-scrolled" : ""}`}>
+        <nav className="nav-pill" aria-label="Main navigation">
+          <a href="#about" className="nav-logo">
+            <span className="nav-logo-mark">{initials}</span>
+            <span className="nav-logo-text">{name.split(" ")[0]}</span>
           </a>
-          <button
-            className="nav-palette-btn nav-desktop"
-            onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
-            aria-label="Open command palette"
-            title="Command palette (Ctrl/⌘ + K)"
-          >
-            ⌘K
-          </button>
+
+          <ul className="nav-links nav-desktop">
+            {links.map((link) => {
+              const id = link.href.replace("#", "");
+              const isActive = activeId === id;
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className={isActive ? "active" : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <a href="#contact" className="nav-cta nav-desktop">
+            Let&apos;s Talk
+          </a>
+
           <button
             className="hamburger"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
           >
             <span className={`hamburger-line ${menuOpen ? "open" : ""}`} />
           </button>
-        </div>
-      </nav>
+        </nav>
 
-      <div className={`mobile-drawer ${menuOpen ? "open" : ""}`}>
-        <ol className="mobile-nav-links">
-          {links.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} data-index={link.index} onClick={closeMenu}>{link.label}</a>
-            </li>
-          ))}
-        </ol>
-        <a href="#contact" className="btn-primary" onClick={closeMenu}>
-          Get In Touch
-        </a>
-      </div>
+        <div className={`mobile-drawer ${menuOpen ? "open" : ""}`}>
+          <ul className="mobile-nav-links">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} onClick={closeMenu}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="#contact" className="btn-primary" onClick={closeMenu}>
+            Let&apos;s Talk
+          </a>
+        </div>
+      </header>
     </>
   );
 }

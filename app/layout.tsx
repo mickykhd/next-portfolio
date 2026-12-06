@@ -1,20 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import { DM_Sans, Outfit } from "next/font/google";
 import { profile, siteConfig } from "@/data/profile";
-import { ParticleBackground } from "@/app/components/ParticleBackground";
-import { BootSequence } from "@/app/components/BootSequence";
 import { CursorGlow } from "@/app/components/CursorGlow";
+import { NatureBackground } from "@/app/components/NatureBackground";
 import "./globals.css";
 
-const jetBrains = JetBrains_Mono({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-sans",
+  weight: ["400", "500", "600", "700"],
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["500", "600", "700", "800"],
 });
 
 const ogImage = "/og-image.svg";
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#ffffff",
 };
 
 export const metadata: Metadata = {
@@ -102,12 +108,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${jetBrains.variable} antialiased`}>
-        <div className="stellar-bg" aria-hidden="true" />
-        <ParticleBackground />
-        <div className="crt-overlay" aria-hidden="true" />
-        <div className="crt-vignette" aria-hidden="true" />
-        <BootSequence />
+      <body className={`${dmSans.variable} ${outfit.variable} antialiased`}>
+        <NatureBackground />
         <CursorGlow />
         {children}
         <script

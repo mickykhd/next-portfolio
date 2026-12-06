@@ -14,6 +14,7 @@ export function TiltCard({ children, className = "" }: TiltCardProps) {
   const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = ref.current;
     if (!card) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -21,16 +22,16 @@ export function TiltCard({ children, className = "" }: TiltCardProps) {
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rotateX = ((y - centerY) / centerY) * -8;
-    const rotateY = ((x - centerX) / centerX) * 8;
+    const rotateX = ((y - centerY) / centerY) * -6;
+    const rotateY = ((x - centerX) / centerX) * 6;
 
-    card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
 
     if (glareRef.current) {
       const glareX = (x / rect.width) * 100;
       const glareY = (y / rect.height) * 100;
-      glareRef.current.style.background =
-        `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 176, 0, 0.12) 0%, transparent 60%)`;
+      glareRef.current.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.7) 0%, rgba(17, 24, 39, 0.03) 40%, transparent 70%)`;
+      glareRef.current.style.opacity = "1";
     }
   };
 
@@ -38,8 +39,10 @@ export function TiltCard({ children, className = "" }: TiltCardProps) {
     const card = ref.current;
     if (!card) return;
     card.style.transform =
-      "perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
-    if (glareRef.current) glareRef.current.style.background = "";
+      "perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+    if (glareRef.current) {
+      glareRef.current.style.opacity = "0";
+    }
   };
 
   return (
@@ -48,7 +51,10 @@ export function TiltCard({ children, className = "" }: TiltCardProps) {
       className={`tilt-card ${className}`}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
-      style={{ transform: "perspective(800px)", transition: "transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)" }}
+      style={{
+        transform: "perspective(900px)",
+        transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
+      }}
     >
       <div ref={glareRef} className="tilt-glare" />
       {children}

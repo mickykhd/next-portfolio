@@ -3,21 +3,21 @@
 import { useEffect, useRef } from "react";
 
 export function CursorGlow() {
-  const dotRef = useRef<HTMLDivElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
-    const dot = dotRef.current;
+    const spotlight = spotlightRef.current;
     const ring = ringRef.current;
-    if (!dot || !ring) return;
+    if (!spotlight || !ring) return;
 
-    let mx = -100;
-    let my = -100;
-    let rx = -100;
-    let ry = -100;
+    let mx = -400;
+    let my = -400;
+    let rx = -400;
+    let ry = -400;
     let hovering = false;
     let frame = 0;
 
@@ -25,24 +25,25 @@ export function CursorGlow() {
       mx = e.clientX;
       my = e.clientY;
       const target = e.target as HTMLElement;
-      const interactive = target.closest("a, button, input, textarea, .terminal, [data-magnetic]");
-      hovering = Boolean(interactive);
-      dot.style.opacity = "1";
+      hovering = Boolean(target.closest("a, button, input, textarea, [data-magnetic]"));
+      spotlight.style.opacity = "1";
       ring.style.opacity = "1";
     };
 
     const onLeave = () => {
-      dot.style.opacity = "0";
+      spotlight.style.opacity = "0";
       ring.style.opacity = "0";
     };
 
     const loop = () => {
-      rx += (mx - rx) * 0.16;
-      ry += (my - ry) * 0.16;
+      rx += (mx - rx) * 0.14;
+      ry += (my - ry) * 0.14;
 
-      dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
-      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%) scale(${hovering ? 1.8 : 1})`;
-      ring.style.borderColor = hovering ? "rgba(255, 176, 0, 0.6)" : "rgba(255, 176, 0, 0.25)";
+      spotlight.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%) scale(${hovering ? 1.65 : 1})`;
+      ring.style.borderColor = hovering
+        ? "rgba(22, 101, 52, 0.55)"
+        : "rgba(17, 24, 39, 0.16)";
 
       frame = requestAnimationFrame(loop);
     };
@@ -60,7 +61,7 @@ export function CursorGlow() {
 
   return (
     <>
-      <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
+      <div ref={spotlightRef} className="cursor-spotlight" aria-hidden="true" />
       <div ref={ringRef} className="cursor-ring" aria-hidden="true" />
     </>
   );

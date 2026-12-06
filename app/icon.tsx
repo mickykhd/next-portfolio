@@ -17,17 +17,16 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #000000, #0c0c0c)",
-          borderRadius: "0px",
-          color: "#ffb000",
+          background: "linear-gradient(135deg, #10b981, #0d9488)",
+          borderRadius: "16px",
+          color: "#04130f",
           fontSize: 30,
           fontWeight: 800,
-          letterSpacing: 0,
-          fontFamily: '"JetBrains Mono", monospace',
-          border: "2px solid rgba(255, 176, 0, 0.35)",
+          letterSpacing: "-0.04em",
+          fontFamily: "sans-serif",
         }}
       >
-        ~/$
+        AB
       </div>
     ),
     {

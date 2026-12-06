@@ -1,18 +1,32 @@
 import { profile } from "@/data/profile";
-import { AnimatedHero } from "@/app/components/AnimatedHero";
 import { Navbar } from "@/app/components/Navbar";
+import { AnimatedHero } from "@/app/components/AnimatedHero";
 import { ScrollReveal } from "@/app/components/ScrollReveal";
 import { TiltCard } from "@/app/components/TiltCard";
+import { Magnetic } from "@/app/components/Magnetic";
 import { ContactForm } from "@/app/components/ContactForm";
 import { ProjectScreenshot } from "@/app/components/ProjectScreenshot";
 import { Footer } from "@/app/components/Footer";
-import { Terminal } from "@/app/components/Terminal";
-import { CommandPalette } from "@/app/components/CommandPalette";
 import { CopyEmail } from "@/app/components/CopyEmail";
-import { JsonResume } from "@/app/components/JsonResume";
-import { Magnetic } from "@/app/components/Magnetic";
-import { ScrambleText } from "@/app/components/ScrambleText";
-import { SnakeGame } from "@/app/components/SnakeGame";
+
+const skillCategoryMeta: Record<string, { label: string; subtitle: string }> = {
+  frontend: {
+    label: "Frontend",
+    subtitle: "UI architecture, state & responsive design",
+  },
+  backend: {
+    label: "Backend",
+    subtitle: "APIs, databases & server-side logic",
+  },
+  aiTools: {
+    label: "AI & Workflow",
+    subtitle: "Agentic coding, MCP & review automation",
+  },
+  tools: {
+    label: "Tools & DevOps",
+    subtitle: "Containers, CI/CD & developer environment",
+  },
+};
 
 export default function Home() {
   const {
@@ -28,60 +42,78 @@ export default function Home() {
   } = profile;
 
   const navLinks = [
-    { label: "about", href: "#about", index: "01" },
-    { label: "skills", href: "#skills", index: "02" },
-    { label: "playground", href: "#playground", index: "03" },
-    { label: "arcade", href: "#arcade", index: "04" },
-    { label: "ai_stack", href: "#ai-workflow", index: "05" },
-    { label: "projects", href: "#projects", index: "06" },
-    { label: "experience", href: "#experience", index: "07" },
-    { label: "contact", href: "#contact", index: "08" },
+    { label: "About", href: "#about" },
+    { label: "Skills", href: "#skills" },
+    { label: "AI Stack", href: "#ai-workflow" },
+    { label: "Projects", href: "#projects" },
+    { label: "Experience", href: "#experience" },
+    { label: "Education", href: "#education" },
   ];
 
   return (
     <div className="portfolio-container">
-      <Navbar links={navLinks} />
-      <CommandPalette />
+      <Navbar name={personal.name} links={navLinks} />
 
-      <div className="main-content">
+      <main className="main-content">
         <AnimatedHero
-          name={`${personal.name}.`}
-          tagline="Full Stack dev. Linux ♥ AI-native shipper."
-          highlightWord="AI-native"
+          name={personal.name}
+          location={personal.location}
+          roles={personal.roles}
+          tagline={personal.tagline}
           description={about}
           marqueeItems={[
             "React",
             "Next.js",
             "TypeScript",
             "Node.js",
-            "Linux",
-            "Neovim",
-            "tmux",
-            "Claude Code",
-            "Codex",
-            "OpenCode",
-            "MCP",
+            "Redux Toolkit",
+            "Tailwind CSS",
+            "Express.js",
+            "MongoDB",
+            "MySQL",
             "Docker",
-            "Git",
-            "Fedora",
-            "Ubuntu",
+            "Claude Code",
+            "OpenAI Codex",
+            "Cursor",
+            "MCP Servers",
+            "GitHub Actions",
           ]}
           ctaButtons={
             <>
-              <Magnetic>
-                <a href="#contact" className="btn-primary btn-compact">
-                  Get In Touch
+              <Magnetic strength={0.25}>
+                <a href="#contact" className="btn-primary">
+                  Get in Touch
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
                 </a>
               </Magnetic>
-              <Magnetic>
-                <a href={profiles.github.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              <Magnetic strength={0.25}>
+                <a
+                  href={profiles.github.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                  </svg>
                   GitHub
                 </a>
               </Magnetic>
-              <Magnetic>
-                <a href={profiles.linkedin.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <Magnetic strength={0.25}>
+                <a
+                  href={profiles.linkedin.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect x="2" y="9" width="4" height="12" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
                   LinkedIn
                 </a>
               </Magnetic>
@@ -89,227 +121,255 @@ export default function Home() {
           }
         />
 
-        <ScrollReveal>
-          <section className="section playground-section" id="playground">
+        <section className="section" id="skills">
+          <ScrollReveal>
             <div className="section-header">
-              <span className="section-number">03</span>
-              <h2 className="section-title"><ScrambleText text="./playground --interactive" trigger="hover" /></h2>
-              <div className="section-line" />
+              <span className="section-eyebrow">Capabilities</span>
+              <h2 className="section-title">Skills &amp; Technologies</h2>
+              <p className="section-subtitle">
+                Full-stack technologies and modern tooling I use to architect,
+                build, and ship scalable web products.
+              </p>
             </div>
-            <p className="ai-workflow-intro">
-              Don&apos;t just read about me — interrogate me. It&apos;s a real
-              little shell: try <code>neofetch</code>, <code>whoami</code>, or{" "}
-              <code>sudo make hire-me</code>.
-            </p>
-            <Terminal />
-          </section>
-        </ScrollReveal>
+          </ScrollReveal>
+          <div className="skills-grid">
+            {Object.entries(skills).map(([category, stack], index) => {
+              const meta = skillCategoryMeta[category] ?? {
+                label: category,
+                subtitle: "",
+              };
+              return (
+                <ScrollReveal key={category} delay={index * 80}>
+                  <TiltCard className="skill-card">
+                    <div className="skill-card-head">
+                      <h3 className="skill-card-title">{meta.label}</h3>
+                      {meta.subtitle && (
+                        <p className="skill-card-sub">{meta.subtitle}</p>
+                      )}
+                    </div>
+                    <ul className="skills-list">
+                      {stack.map((item) => (
+                        <li className="skill-tag" key={item}>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </TiltCard>
+                </ScrollReveal>
+              );
+            })}
+          </div>
+        </section>
 
-        <ScrollReveal>
-          <section className="section" id="arcade">
+        <section className="section" id="ai-workflow">
+          <ScrollReveal>
             <div className="section-header">
-              <span className="section-number">04</span>
-              <h2 className="section-title"><ScrambleText text="./snake --play" trigger="hover" /></h2>
-              <div className="section-line" />
+              <span className="section-eyebrow">AI-Native Engineering</span>
+              <h2 className="section-title">AI Development Stack</h2>
+              <p className="section-subtitle">
+                Leveraging agentic workflows, MCP servers, and structured review
+                loops to ship faster with high code quality.
+              </p>
             </div>
-            <p className="ai-workflow-intro">
-              Every terminal needs a snake. Eat, grow, don&apos;t die —
-              speed ramps up every 10 points. Or just type <code>snake</code> in
-              the playground above.
-            </p>
-            <SnakeGame />
-          </section>
-        </ScrollReveal>
-
-        <ScrollReveal>
-          <section className="section" id="skills">
-            <div className="section-header">
-              <span className="section-number">02</span>
-              <h2 className="section-title"><ScrambleText text="cat skills.txt" trigger="hover" /></h2>
-              <div className="section-line" />
-            </div>
-            <div className="skills-grid">
-              {Object.entries(skills).map(([category, stack]) => (
-                <div className="skill-card" key={category}>
-                  <div className="skill-card-title">
-                    {
-                      (
-                        {
-                          frontend: "ls frontend/",
-                          backend: "ls backend/",
-                          aiTools: "ls ai-tools/",
-                          tools: "ls devops/",
-                        } as Record<string, string>
-                      )[category] ?? `ls ${category}/`
-                    }
-                  </div>
-                  <ul className="skills-list">
-                    {stack.map((item) => (
-                      <li className="skill-tag" key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
-        </ScrollReveal>
-
-        <ScrollReveal>
-          <section className="section" id="ai-workflow">
-            <div className="section-header">
-              <span className="section-number">05</span>
-              <h2 className="section-title"><ScrambleText text="cat ai_stack.md" trigger="hover" /></h2>
-              <div className="section-line" />
-            </div>
-            <p className="ai-workflow-intro">
-              I build AI-natively — agents for scaffolding and refactors, MCP for
-              grounded context, and strict human review before every merge.
-            </p>
-            <div className="skills-grid">
-              {aiWorkflow.map((tool) => (
-                <div className="skill-card" key={tool.name}>
-                  <div className="skill-card-title">{tool.name}</div>
+          </ScrollReveal>
+          <div className="ai-grid">
+            {aiWorkflow.map((tool, index) => (
+              <ScrollReveal key={tool.name} delay={(index % 3) * 70}>
+                <div className="ai-card">
+                  <div className="ai-card-dot" aria-hidden="true" />
+                  <h3 className="ai-card-title">{tool.name}</h3>
                   <p className="ai-tool-detail">{tool.detail}</p>
                 </div>
-              ))}
-            </div>
-          </section>
-        </ScrollReveal>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
 
-        <ScrollReveal>
-          <section className="section" id="projects">
+        <section className="section" id="projects">
+          <ScrollReveal>
             <div className="section-header">
-              <span className="section-number">06</span>
-              <h2 className="section-title"><ScrambleText text="git log --projects" trigger="hover" /></h2>
-              <div className="section-line" />
+              <span className="section-eyebrow">Selected Work</span>
+              <h2 className="section-title">Featured Projects</h2>
+              <p className="section-subtitle">
+                Live applications showcasing clean interfaces, API integrations,
+                and full-stack architecture.
+              </p>
             </div>
-            <div className="projects-grid">
-              {projects.map((project) => (
-                <TiltCard key={project.name} className="project-card">
+          </ScrollReveal>
+          <div className="projects-grid">
+            {projects.map((project, index) => (
+              <ScrollReveal key={project.name} delay={(index % 2) * 100}>
+                <TiltCard className="project-card">
                   <div className="project-preview">
-                    <div className="project-browser-bar">
-                      <span className="browser-dot" />
-                      <span className="browser-dot" />
-                      <span className="browser-dot" />
-                      <span className="browser-url">
-                        {project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-                      </span>
-                    </div>
                     <ProjectScreenshot url={project.liveUrl} name={project.name} />
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-preview-badge"
+                    >
+                      Visit Live
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                    </a>
                   </div>
                   <div className="project-card-body">
-                    <h3>{project.name}</h3>
+                    <div className="project-card-header">
+                      <h3>{project.name}</h3>
+                    </div>
                     <p>{project.description}</p>
-                    <div className="project-card-footer">
-                      <div className="project-tech">
-                        {project.tech.map((tech) => (
-                          <span key={tech}>{tech}</span>
-                        ))}
-                      </div>
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="project-visit">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                      </a>
+                    <div className="project-tech">
+                      {project.tech.map((tech) => (
+                        <span key={tech}>{tech}</span>
+                      ))}
                     </div>
                   </div>
                 </TiltCard>
-              ))}
-            </div>
-          </section>
-        </ScrollReveal>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
 
-        <ScrollReveal>
-          <section className="section" id="experience">
+        <section className="section" id="experience">
+          <ScrollReveal>
             <div className="section-header">
-              <span className="section-number">07</span>
-              <h2 className="section-title"><ScrambleText text="git log --career" trigger="hover" /></h2>
-              <div className="section-line" />
+              <span className="section-eyebrow">Career</span>
+              <h2 className="section-title">Work Experience</h2>
+              <p className="section-subtitle">
+                Building production software and scalable frontend systems.
+              </p>
             </div>
-            <div className="experience-list">
-              {experience.map((job) => (
-                <div className="experience-item" key={job.company}>
-                  <div className="experience-duration">{job.duration}</div>
-                  <h3 className="experience-role">{job.role}</h3>
-                  <div className="experience-company">
-                    {job.url ? (
-                      <a href={job.url} target="_blank" rel="noopener noreferrer">{job.company}</a>
-                    ) : (
-                      job.company
-                    )}
+          </ScrollReveal>
+          <div className="experience-timeline">
+            {experience.map((job, index) => (
+              <ScrollReveal key={job.company} delay={index * 100}>
+                <div className="experience-item">
+                  <div className="timeline-node" aria-hidden="true" />
+                  <div className="experience-card">
+                    <div className="experience-top">
+                      <div>
+                        <h3 className="experience-role">{job.role}</h3>
+                        <div className="experience-company">
+                          {job.url ? (
+                            <a
+                              href={job.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {job.company}
+                            </a>
+                          ) : (
+                            job.company
+                          )}
+                        </div>
+                      </div>
+                      <span className="experience-duration">{job.duration}</span>
+                    </div>
+                    <ul className="experience-highlights">
+                      {job.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="experience-highlights">
-                    {job.highlights.map((highlight) => (
-                      <li key={highlight}>{highlight}</li>
-                    ))}
-                  </ul>
                 </div>
-              ))}
-            </div>
-          </section>
-        </ScrollReveal>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
 
-        <ScrollReveal>
-          <section className="section" id="education">
+        <section className="section" id="education">
+          <ScrollReveal>
             <div className="section-header">
-              <span className="section-number">08</span>
-              <h2 className="section-title"><ScrambleText text="cat education.log" trigger="hover" /></h2>
-              <div className="section-line" />
+              <span className="section-eyebrow">Background</span>
+              <h2 className="section-title">Education &amp; Certifications</h2>
             </div>
-            <div className="education-grid">
-              {education.map((entry) => (
-                <div className="education-card" key={entry.institution}>
+          </ScrollReveal>
+          <div className="education-grid">
+            {education.map((entry, index) => (
+              <ScrollReveal key={entry.institution} delay={index * 90}>
+                <div className="education-card">
                   <h3>{entry.institution}</h3>
                   <p>{entry.degree}</p>
-                  <span className="cgpa-badge">CGPA: {entry.cgpa}</span>
+                  <span className="cgpa-badge">CGPA {entry.cgpa}</span>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+          <ScrollReveal delay={120}>
+            <h3 className="cert-section-title">Certifications</h3>
+            <div className="cert-grid">
+              {certifications.map((cert) => (
+                <div className="cert-item" key={cert}>
+                  <span className="cert-check" aria-hidden="true">
+                    &#10003;
+                  </span>
+                  <span>{cert}</span>
                 </div>
               ))}
             </div>
-            <div className="cert-list">
-              {certifications.map((cert) => (
-                <div className="cert-item" key={cert}>{cert}</div>
-              ))}
-            </div>
-          </section>
-        </ScrollReveal>
+          </ScrollReveal>
+        </section>
 
-        <ScrollReveal>
-          <section className="section contact-section" id="contact">
-            <div className="section-header" style={{ justifyContent: "center" }}>
-              <span className="section-number">09</span>
-              <h2 className="section-title"><ScrambleText text="ping --me" trigger="hover" /></h2>
-              <div className="section-line" />
+        <section className="section contact-section" id="contact">
+          <ScrollReveal>
+            <div className="section-header">
+              <span className="section-eyebrow">Connect</span>
+              <h2 className="section-title">Let&apos;s Work Together</h2>
+              <p className="section-subtitle">
+                Open to frontend and full-stack roles, product builds, and
+                collaboration opportunities.
+              </p>
             </div>
+          </ScrollReveal>
+          <ScrollReveal delay={80}>
             <div className="contact-layout">
               <div className="contact-info">
                 <p>
-                  I&apos;m currently open to frontend-focused roles and collaboration opportunities.
-                  Whether you have a question or just want to say hi, reach out and I&apos;ll get back to you.
+                  Have a project in mind, a role you&apos;d like to discuss, or
+                  just want to say hello? Drop a message using the form or reach
+                  out directly through any of the links below.
                 </p>
                 <div className="contact-links">
-                  <a href={profiles.github.url} target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                    GitHub
-                  </a>
-                  <a href={profiles.linkedin.url} target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                    LinkedIn
-                  </a>
-                  <a href={`mailto:${personal.email}`}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                    Email
-                  </a>
-                </div>
-                <div className="nerd-actions">
-                  <CopyEmail email={personal.email} />
-                  <JsonResume />
+                  <Magnetic strength={0.2}>
+                    <CopyEmail email={personal.email} />
+                  </Magnetic>
+                  <Magnetic strength={0.2}>
+                    <a
+                      href={profiles.github.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary"
+                    >
+                      GitHub
+                    </a>
+                  </Magnetic>
+                  <Magnetic strength={0.2}>
+                    <a
+                      href={profiles.linkedin.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary"
+                    >
+                      LinkedIn
+                    </a>
+                  </Magnetic>
                 </div>
               </div>
               <ContactForm />
             </div>
-          </section>
-        </ScrollReveal>
-      </div>
+          </ScrollReveal>
+        </section>
+      </main>
 
-      <Footer name={personal.name} />
+      <Footer
+        name={personal.name}
+        githubUrl={profiles.github.url}
+        linkedinUrl={profiles.linkedin.url}
+        email={personal.email}
+      />
     </div>
   );
 }
