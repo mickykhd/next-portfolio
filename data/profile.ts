@@ -78,7 +78,7 @@ export const profile = {
       "HTML5",
       "CSS3",
     ],
-    backend: ["Node.js", "Express.js", "MongoDB", "Mongoose", "MySQL"],
+    backend: ["Java", "Spring Boot", "Spring", "Node.js", "Express.js", "MongoDB", "Mongoose", "MySQL"],
     aiTools: [
       "Claude Code",
       "OpenAI Codex",
@@ -106,7 +106,7 @@ export const profile = {
   experience: [
     {
       company: "Soffront Software Pvt Ltd., Kolkata, India",
-      role: "Frontend Developer",
+      role: "Full Stack Developer",
       duration: "May 2024 - Sep 28, 2026",
       highlights: [
         "Designed and enhanced UI using React JS and Material UI.",
