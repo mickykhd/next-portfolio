@@ -20,6 +20,16 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Contact form
+
+The contact form posts to the server-side route `app/api/contact/route.ts`, which sends email over SMTP with [Nodemailer](https://nodemailer.com). Copy `.env.example` to `.env.local` and fill in the values:
+
+```bash
+cp .env.example .env.local
+```
+
+For Gmail, enable 2-Step Verification and create an [App Password](https://myaccount.google.com/apppasswords) to use as `SMTP_PASS`. Add the same variables to your Vercel project (Settings → Environment Variables). If SMTP is not configured, the form shows an error with a `mailto:` fallback.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

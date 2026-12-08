@@ -358,7 +358,7 @@ export default function Home() {
                   </Magnetic>
                 </div>
               </div>
-              <ContactForm />
+              <ContactForm email={personal.email} />
             </div>
           </ScrollReveal>
         </section>

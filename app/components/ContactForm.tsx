@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 
-export function ContactForm() {
+interface ContactFormProps {
+  email: string;
+}
+
+export function ContactForm({ email }: ContactFormProps) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -13,14 +17,14 @@ export function ContactForm() {
     const data = new FormData(form);
 
     try {
-      const res = await fetch("https://formsubmit.co/ashrumochan7@gmail.com", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name: data.get("name"),
           email: data.get("email"),
           message: data.get("message"),
-          _subject: "Portfolio Contact Form Submission",
+          _honey: data.get("_honey"),
         }),
       });
       if (res.ok) {
@@ -44,6 +48,19 @@ export function ContactForm() {
 
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          left: "-9999px",
+          width: 1,
+          height: 1,
+          overflow: "hidden",
+        }}
+      >
+        <label htmlFor="_honey">Leave this field empty</label>
+        <input type="text" id="_honey" name="_honey" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="form-group">
         <label htmlFor="name">Name</label>
         <input type="text" id="name" name="name" required placeholder="Your name" />
@@ -60,7 +77,10 @@ export function ContactForm() {
         {status === "sending" ? "Sending..." : "Send Message"}
       </button>
       {status === "error" && (
-        <p className="form-error">Something went wrong. Please email me directly.</p>
+        <p className="form-error">
+          Something went wrong.{" "}
+          <a href={`mailto:${email}`}>Email me directly</a>.
+        </p>
       )}
     </form>
   );

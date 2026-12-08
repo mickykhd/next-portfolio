@@ -6,10 +6,10 @@ export const siteConfig = {
 export const profile = {
   personal: {
     name: "Ashrumochan Badajena",
-    email: "ashrumochan7@gmail.com",
+    email: "mickykhd07@gmail.com",
     location: "Khordha, Odisha, India",
     roles: [
-      "Software Developer",
+      "Full Stack Developer",
       "React JS Developer",
       "Frontend Engineer",
       "AI-Native Developer",
@@ -110,6 +110,8 @@ export const profile = {
       duration: "May 2024 - Sep 28, 2026",
       highlights: [
         "Designed and enhanced UI using React JS and Material UI.",
+        "Built and maintained backend services and REST APIs with Java and Spring Boot.",
+        "Designed and optimized relational schemas and queries in MySQL.",
         "Integrated Moneris payment provider.",
         "Improved UX and performance across core modules.",
         "Managed complex state with Redux.",
